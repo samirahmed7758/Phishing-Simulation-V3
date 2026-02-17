@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CYBERSEC TRAINING PROTOCOL</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Animated Background Grid -->
+  <div class="cyber-grid"></div>
+  <div class="scan-line"></div>
+  
+  <!-- HUD Overlay -->
+  <div class="hud-corners">
+    <div class="corner top-left"></div>
+    <div class="corner top-right"></div>
+    <div class="corner bottom-left"></div>
+    <div class="corner bottom-right"></div>
+  </div>
+
+  <!-- Main Interface -->
+  <div class="terminal-window">
+    <!-- Header -->
+    <header class="terminal-header">
+      <div class="header-left">
+        <span class="status-indicator"></span>
+        <h1>CYBERSEC TRAINING PROTOCOL v3.7</h1>
+      </div>
+      <div class="header-right">
+        <div class="stat-box">
+          <span class="label">THREATS DETECTED</span>
+          <span class="value" id="threatsDetected">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="label">ACCURACY</span>
+          <span class="value" id="accuracy">0%</span>
+        </div>
+        <div class="stat-box">
+          <span class="label">LEVEL</span>
+          <span class="value" id="level">1</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Email Feed -->
+    <main class="email-feed">
+      <div class="feed-header">
+        <h2>// INCOMING TRANSMISSIONS</h2>
+        <button id="startBtn" class="action-btn primary">INITIALIZE SCAN</button>
+      </div>
+
+      <div class="email-container" id="emailContainer">
+        <div class="standby-message">
+          <div class="spinner"></div>
+          <p>AWAITING PROTOCOL INITIALIZATION...</p>
+          <p class="sub">Click "INITIALIZE SCAN" to begin threat detection training</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Status Bar -->
+    <footer class="status-bar">
+      <span class="status-text" id="statusText">SYSTEM READY</span>
+      <span class="timestamp" id="timestamp"></span>
+    </footer>
+  </div>
+
+  <!-- Popup Modal Template -->
+  <div class="popup-overlay" id="popupOverlay">
+    <div class="popup-modal">
+      <div class="popup-header">
+        <div class="popup-icon" id="popupIcon"></div>
+        <h3 id="popupTitle"></h3>
+        <button class="close-btn" id="closePopup">&times;</button>
+      </div>
+      <div class="popup-body">
+        <div class="email-preview">
+          <div class="preview-field">
+            <span class="field-label">FROM:</span>
+            <span class="field-value" id="popupFrom"></span>
+          </div>
+          <div class="preview-field">
+            <span class="field-label">SUBJECT:</span>
+            <span class="field-value" id="popupSubject"></span>
+          </div>
+          <div class="preview-field">
+            <span class="field-label">CONTENT:</span>
+            <div class="field-value content" id="popupBody"></div>
+          </div>
+          <div class="preview-field" id="linkContainer">
+            <span class="field-label">LINK:</span>
+            <span class="field-value link" id="popupLink"></span>
+          </div>
+        </div>
+
+        <div class="threat-assessment">
+          <h4>THREAT ASSESSMENT REQUIRED</h4>
+          <div class="assessment-buttons">
+            <button class="assess-btn threat" id="threatBtn">
+              <span class="btn-icon">⚠</span>
+              <span>MALICIOUS THREAT</span>
+            </button>
+            <button class="assess-btn safe" id="safeBtn">
+              <span class="btn-icon">✓</span>
+              <span>VERIFIED SAFE</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="result-panel" id="resultPanel">
+          <div class="result-content" id="resultContent"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
